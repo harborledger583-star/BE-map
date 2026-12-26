@@ -1,0 +1,21 @@
+# Build outputs & IDE files
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.pdb
+*.log
+
+# Bannerlord caches & large compiled binaries (distributed via GitHub Releases)
+ShaderCache/
+*.tpac
+*.rdc
+terrain.bin
+terrain_ed.bin
+navmesh.bin
+flora.bin
+settlements_distance_cache_*.bin
+*.zip
+*.7z
+*.mp4
