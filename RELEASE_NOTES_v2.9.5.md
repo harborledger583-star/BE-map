@@ -3,8 +3,8 @@
 > **Open-Source Notice**: This map is freely open-source — you are welcome to play, modify, or create derivative mods from any part of it (please keep open-data credits in `ATTRIBUTION.md`).
 
 ## Downloads
-- **English (`BE_Europe_OpenSource`)**: `BE_Europe_OpenSource_v2.9.5_Vanilla9Kingdoms.zip` (`532.77 MB` · MD5 `8C8E0077174D34E03A1ED95A23F4FFBE`)
-- **Simplified Chinese (`BE_Europe_Play`)**: `BE_Europe_Play_v2.9.5_CN.zip` (`532.81 MB` · MD5 `7471371C49A8C2312FA98132C2B227CC`)
+- **English (`BE_Europe_OpenSource`)**: `BE_Europe_OpenSource_v2.9.5_Vanilla9Kingdoms.zip` (`532.77 MB` · MD5 `6F13C5401D219978DF6144BDA8BC832C`)
+- **Simplified Chinese (`BE_Europe_Play`)**: `BE_Europe_Play_v2.9.5_CN.zip` (`532.81 MB` · MD5 `0EC36633F1722640A5A5882745E4CEE7`)
 
 ## What's Fixed in v2.9.5
 - **All 1,165/1,165 Settlements Guaranteed Clickable & Enterable (Towns, Castles, Villages, Tutorial & Quest Hideouts)**:

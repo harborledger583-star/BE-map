@@ -9,8 +9,8 @@
         <xsl:when test="@id='aserai'">555.08</xsl:when>
         <xsl:when test="@id='battania'">274.14</xsl:when>
         <xsl:when test="@id='empire'">686.48</xsl:when>
-        <xsl:when test="@id='khuzait'">1452.27</xsl:when>
-        <xsl:when test="@id='nord'">568.67</xsl:when>
+        <xsl:when test="@id='khuzait'">1457.53</xsl:when>
+        <xsl:when test="@id='nord'">576.84</xsl:when>
         <xsl:when test="@id='sturgia'">1053.52</xsl:when>
         <xsl:when test="@id='vlandia'">328.52</xsl:when>
         <xsl:otherwise>686.48</xsl:otherwise>
@@ -19,8 +19,8 @@
         <xsl:when test="@id='aserai'">496.17</xsl:when>
         <xsl:when test="@id='battania'">890.39</xsl:when>
         <xsl:when test="@id='empire'">840.55</xsl:when>
-        <xsl:when test="@id='khuzait'">509.77</xsl:when>
-        <xsl:when test="@id='nord'">1130.55</xsl:when>
+        <xsl:when test="@id='khuzait'">509.31</xsl:when>
+        <xsl:when test="@id='nord'">1133.64</xsl:when>
         <xsl:when test="@id='sturgia'">1180.39</xsl:when>
         <xsl:when test="@id='vlandia'">799.77</xsl:when>
         <xsl:otherwise>840.55</xsl:otherwise>
