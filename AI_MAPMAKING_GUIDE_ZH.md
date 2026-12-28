@@ -49,7 +49,7 @@ YourMapMod/
 
 ---
 
-## 二、绝对不要犯的 18 条致命错误
+## 二、绝对不要犯的 21 条致命错误
 
 1. **不要让全图 256 个地形节点的非空权重切片总数超过 `2,048`**
    - Direct3D 11 硬件对 `Texture2DArray` 的 `ArraySize` 硬上限为 `2,048`。超过该值会在进大地图瞬间触发 `rglGPU_device::create_texture_array failed at d3d_device_->CreateTexture2D! (E_INVALIDARG 0x80070057)` 直接闪退。
@@ -91,6 +91,8 @@ YourMapMod/
     - 原生 `Native/AssetPackages/bodies_shared.tpac` 中的 `bo_sphere_collider` 静态/动态球体自带 `bf_disabled` 与 `bf_dont_transfer_to_physics_engine` 标志，而 `SettlementVisual.SetSettlementLevelVisibility()` 仅对**子实体**调用 `SetPhysicsState(child, true, true)`（从不对根 `StrategicEntity` 调用），导致匪窝虽有 3D 模型却无法选中/进入。正确做法是在根实体使用原版零禁用穹顶 `bo_hideouts` 并加挂无 `<levels>` 的子实体 `_bo`（`bo_barrier_sphere` + `only_collide_with_raycast`），同时在 `settlements.xml` 省略匪窝 `gate_posX/Y` 使交互点与模型重合。
 20. **全图所有城镇/城堡/村庄都应排查碰撞球偏移与漏配 `only_collide_with_raycast`，且防穿海岛必须做全分辨率逐像素检查**
     - 许多城镇预设自带的 `bo_town`（`bo_sphere_collider`）会相对 3D 城池模型偏移 `3–4u` 导致点城心漏检，部分城堡甚至缺少 `only_collide_with_raycast` 与 `bo_town` 标签；建议为全图所有城镇、城堡、村庄与匪窝统一替换为对准 3D 模型中心的零禁用 `bo_barrier_sphere`（城镇/城堡保留 `bo_town` 标签以兼容攻城隐藏）。排查海岛防穿模时绝不能只看海面三角形的三个顶点高程（大三角的三个顶点都在水下但中间可能罩住整座海岛），必须在全分辨率高度图上逐像素栅格化检查每个可航行海面三角，把罩住海岛的安全面翻为不可通行 `Group 7` 岩礁，并将剩余航道内切岸的极窄干地像素压低到海平面以下。
+21. **不要把大地图 `navmesh.bin` 的 `face_flags` 误写成 `0x10`（必须保持 `0xFFFFFF93`），也不要把 `Optional="true"` 模块写进 `<DependedModules>`**
+    - 原版 `SandBox` 与 `NavalDLC` 大地图导航网格面的 `face_flags` 为 **`0xFFFFFF93`**；若误写为 `0x10`（抹除低位 `0x01/0x02/0x80` 与高位 `0xFFFFFF00`），虽然离线拓扑检查与据点悬停信息框均显示正常，但引擎原生寻路（`DoesPathExistBetweenFaces` / `CanPlayerNavigateToPosition`）会在全图恒返回 `false`，导致玩家彻底无法移动或进入任何村镇。每次导出 `navmesh.bin` 必硬验 `face_flags == 0xFFFFFF93` 并重建 3 份新鲜 CRC `DistanceCaches`。此外，部分第三方启动器会忽略 `<DependedModules>` 中的 `Optional="true"` 属性；应仅在 `<DependedModules>` 中保留官方硬依赖，将可选前置排序（如 `Bannerlord.Harmony`、`StoryMode`）全部放在 `<DependedModuleMetadatas order="LoadBeforeThis" optional="true" />`。
 
 ---
 

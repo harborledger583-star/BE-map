@@ -46,7 +46,7 @@ YourMapMod/
 
 ---
 
-## 2. 18 Critical Mistakes to Never Make
+## 2. 21 Critical Mistakes to Never Make
 
 1. **Never exceed `2,048` total non-empty terrain weight slices across the 256 terrain nodes.**
    - Direct3D 11 hard-caps `Texture2DArray` `ArraySize` at `2,048`. Exceeding it crashes immediately on map load with `rglGPU_device::create_texture_array failed at d3d_device_->CreateTexture2D! (E_INVALIDARG 0x80070057)`.
@@ -88,6 +88,8 @@ YourMapMod/
     - In `Native/AssetPackages/bodies_shared.tpac`, `bo_sphere_collider` carries baked `bf_disabled` and `bf_dont_transfer_to_physics_engine` flags on its sphere shape, while `SettlementVisual.SetSettlementLevelVisibility()` only calls `SetPhysicsState(child, true, true)` on **child** entities (never the root `StrategicEntity`). Use root `bo_hideouts` (zero disabled flags) plus a child `_bo` (`bo_barrier_sphere`, `only_collide_with_raycast`, no `<levels>` tag), and omit `gate_posX/Y` on hideouts in `settlements.xml` so `GatePosition == Position`.
 20. **Audit ALL 1,165 settlement colliders for off-center town spheres, missing `only_collide_with_raycast`, and pixel-level sea-over-island triangles.**
     - Legacy town prefabs can place `bo_town` (`bo_sphere_collider`, which carries baked `bf_disabled` flags) `3-4u` off the 3D city mesh center while castle prefabs can omit `only_collide_with_raycast` and `bo_town`. Replace every settlement's depth-1 collider (towns, castles, villages, hideouts) with a centered, properly scaled `bo_barrier_sphere` (`flags=[]`, `only_collide_with_raycast`, preserving `<tag name="bo_town" />` on fortifications for siege-time disable). For small islands, never judge dry overlap from triangle vertices alone (a large sea triangle can have 3 wet corners while enclosing an entire raised island): rasterize every navigable sea face at full terrain resolution (`4097²`), flip safe island-covering faces to impassable `Group 7`, and smoothly carve any remaining coastal sliver pixels inside navigable sea faces below `water_level`.
+21. **Never overwrite world-map `navmesh.bin` `face_flags` with `0x10` (must be `0xFFFFFF93`), and never put `Optional="true"` modules in `<DependedModules>`.**
+    - Vanilla `SandBox` and `NavalDLC` world-map `navmesh.bin` faces use **`0xFFFFFF93`** (not `0x10`). Clearing bits `0xFFFFFF83` still passes topology checks and hover raycasts, but disables pathfinding across the entire map (`DoesPathExistBetweenFaces` and `CanPlayerNavigateToPosition` return `false` everywhere, immobilizing the player). Always assert `set(nm.face_flags) == {0xFFFFFF93}` and rebuild all 3 `DistanceCaches` after any NavMesh edit. In `SubModule.xml`, keep only hard-required official modules in `<DependedModules>` and place optional load-order dependencies (`Bannerlord.Harmony`, `StoryMode`) exclusively in `<DependedModuleMetadatas order="LoadBeforeThis" optional="true" />` so third-party launchers never auto-disable the map.
 
 ---
 
