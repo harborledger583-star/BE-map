@@ -1,12 +1,10 @@
-# BE Europe v2.9.5 — Full 1,165 Settlement Click/Entry Overhaul & Zero Sea-Over-Island Fix (v1.5.7 & v1.4.8 + War Sails)
+# BE Europe v2.9.5 — Full 1,165 Settlement Click/Entry Overhaul & Zero Sea-Over-Island Fix (v1.5.7 + War Sails)
 
 > **Open-Source Notice**: This map is freely open-source — you are welcome to play, modify, or create derivative mods from any part of it (please keep open-data credits in `ATTRIBUTION.md`).
 
 ## Downloads
-- **English (`v1.5.7` + War Sails `v1.3.7`)**: `BE_Europe_OpenSource_v2.9.5_Vanilla9Kingdoms.zip` (`532.77 MB` · MD5 `8C8E0077174D34E03A1ED95A23F4FFBE`)
-- **Simplified Chinese (`v1.5.7` + War Sails `v1.3.7`)**: `BE_Europe_Play_v2.9.5_CN.zip` (`532.81 MB` · MD5 `7471371C49A8C2312FA98132C2B227CC`)
-- **Simplified Chinese Standalone (`v1.4.8` + War Sails `v1.2.8`)**: `BE_Europe_Play_v2.9.5_1.4.8_CN.zip` (`532.81 MB` · MD5 `163ECA65D9D6B7FF42CC3452DB847169`)
-- **English Drop-In Patch (`v1.4.8` + War Sails `v1.2.8`)**: `BE_Europe_OpenSource_v2.9.5_1.4.8_CompatPatch_EN.zip` (`8.18 KB` · MD5 `431F6E350A4522E440A85BA9818A613D`)
+- **English (`BE_Europe_OpenSource`)**: `BE_Europe_OpenSource_v2.9.5_Vanilla9Kingdoms.zip` (`532.77 MB` · MD5 `8C8E0077174D34E03A1ED95A23F4FFBE`)
+- **Simplified Chinese (`BE_Europe_Play`)**: `BE_Europe_Play_v2.9.5_CN.zip` (`532.81 MB` · MD5 `7471371C49A8C2312FA98132C2B227CC`)
 
 ## What's Fixed in v2.9.5
 - **All 1,165/1,165 Settlements Guaranteed Clickable & Enterable (Towns, Castles, Villages, Tutorial & Quest Hideouts)**:

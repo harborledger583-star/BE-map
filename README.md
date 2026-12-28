@@ -4,7 +4,7 @@
 
 ![BE Europe v2.9.5 Cover](docs/images/cover.png)
 
-An **open-source `1856 × 1856` European campaign world map** for *Mount & Blade II: Bannerlord* (**`v1.5.7` + War Sails `NavalDLC`**, with a lightweight drop-in compatibility patch for **`v1.4.8` + War Sails `v1.2.8`**).
+An **open-source `1856 × 1856` European campaign world map** for *Mount & Blade II: Bannerlord* (**`v1.5.7` + War Sails `NavalDLC`**).
 
 > **Open-Source & Free Remix Notice**: This map is released openly — **you are free to use, modify, integrate, or create derivative mods from any part of it** (for non-commercial use; please retain the open-data credits in [ATTRIBUTION.md](ATTRIBUTION.md)).
 > We also included a dedicated **[AI Mapmaking & 20-Pitfalls Engineering Guide](AI_MAPMAKING_GUIDE.md)** ([中文版](AI_MAPMAKING_GUIDE_ZH.md)) for modders and AI coding assistants building or remixing Bannerlord world maps.
@@ -17,10 +17,8 @@ An **open-source `1856 × 1856` European campaign world map** for *Mount & Blade
 
 | Package | Target Game Version | Edition | Size | Description |
 |---|---|---|---|---|
-| `BE_Europe_OpenSource_v2.9.5_Vanilla9Kingdoms.zip` | **v1.5.7** + War Sails (`v1.3.7`) | **English** (`BE_Europe_OpenSource`) | ~534 MB | Complete playable European world map + EN AI Mapmaking Guide |
-| `BE_Europe_Play_v2.9.5_CN.zip` | **v1.5.7** + War Sails (`v1.3.7`) | **Simplified Chinese** (`BE_Europe_Play`) | ~534 MB | Complete map + 2,330 CN settlement names + 98 storyline prompts + CN AI Guide |
-| `BE_Europe_Play_v2.9.5_1.4.8_CN.zip` | **v1.4.8** + War Sails (`v1.2.8`) | **Simplified Chinese Standalone** (`BE_Europe_Play`) | ~534 MB | Standalone complete package for `v1.4.8` (no base archive required) |
-| `BE_Europe_OpenSource_v2.9.5_1.4.8_CompatPatch_EN.zip` | **v1.4.8** + War Sails (`v1.2.8`) | **English Drop-In Patch** | ~9 KB | Extract over `BE_Europe_OpenSource` for `v1.4.8` compatibility |
+| `BE_Europe_OpenSource_v2.9.5_Vanilla9Kingdoms.zip` | **v1.5.7** + War Sails | **English** (`BE_Europe_OpenSource`) | ~533 MB | Complete playable European world map + EN AI Mapmaking Guide |
+| `BE_Europe_Play_v2.9.5_CN.zip` | **v1.5.7** + War Sails | **Simplified Chinese** (`BE_Europe_Play`) | ~533 MB | Complete map + 2,330 CN settlement names + 98 storyline prompts + CN AI Guide |
 
 ---
 
@@ -59,17 +57,10 @@ An **open-source `1856 × 1856` European campaign world map** for *Mount & Blade
 
 ## Installation
 
-### Bannerlord `v1.5.7` + War Sails (`v1.3.7`)
 1. Download either `BE_Europe_OpenSource_v2.9.5_Vanilla9Kingdoms.zip` (EN) or `BE_Europe_Play_v2.9.5_CN.zip` (CN) from **[Releases](../../releases/latest)**.
 2. Extract directly into `Mount & Blade II Bannerlord/Modules/` so that `Modules/<ModId>/SubModule.xml` exists.
 3. In the launcher, enable the mod **below all official modules** (`Native`, `SandBoxCore`, `Sandbox`, `CustomBattle`, `StoryMode`, `NavalDLC`).
-4. Start a **new campaign** (first load compiles terrain shaders; subsequent loads are instant).
-
-### Bannerlord `v1.4.8` + War Sails (`v1.2.8`)
-- **Simplified Chinese Players**: Download the standalone **`BE_Europe_Play_v2.9.5_1.4.8_CN.zip`** from **[Releases](../../releases/latest)**, extract directly into `Modules/`, enable below all official modules, and start a new campaign (no base archive needed).
-- **English Players**: Extract `BE_Europe_OpenSource_v2.9.5_Vanilla9Kingdoms.zip` into `Modules/`, then extract the `~9 KB` `BE_Europe_OpenSource_v2.9.5_1.4.8_CompatPatch_EN.zip` over it and choose **Overwrite**.
-- All map binaries (`terrain.bin`, `navmesh.bin`, `flora.bin`, `scene.xscene`, and all 3 `DistanceCaches`) are verified byte-format-identical between `v1.4.8` and `v1.5.7`; the `v1.4.8` build aligns `SubModule.xml` to `v1.4.8` / `NavalDLC v1.2.8` and ships a reflection-hardened cross-version `BE.Europe.NavalStorylinePatch.dll`.
-- Clear any old shader cache under `C:\ProgramData\Mount and Blade II Bannerlord\Shaders\TerrainShaders\<ModId>\` before starting a new campaign.
+4. If updating from an older version, delete `C:\ProgramData\Mount and Blade II Bannerlord\Shaders\TerrainShaders\<ModId>\` and start a **new campaign** (first load compiles terrain shaders; subsequent loads are instant).
 
 ---
 

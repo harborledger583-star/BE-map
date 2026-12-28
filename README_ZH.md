@@ -4,7 +4,7 @@
 
 ![BE Europe v2.9.5 Cover](docs/images/cover.png)
 
-面向《骑马与砍杀2：霸主》（**`v1.5.7` + 战帆 DLC `NavalDLC`**，并附带轻量级 **`v1.4.8` + 战帆 `v1.2.8` 覆盖适配补丁**）的开源 `1856 × 1856` 欧洲大地图。
+面向《骑马与砍杀2：霸主》（**`v1.5.7` + 战帆 DLC `NavalDLC`**）的开源 `1856 × 1856` 欧洲大地图。
 
 > **开源与自由二创声明**：本张大地图全面开源，**地图内的全部内容均可随意使用或自由进行二次创作**（非商业用途，使用外部开源地理数据时请按 [ATTRIBUTION.md](ATTRIBUTION.md) 保留对应署名）。
 > 仓库与发行包内均附带写给开发者与 AI 编程助手的 **[《AI 作图与 20 条必避深坑手册》](AI_MAPMAKING_GUIDE_ZH.md)**（[English](AI_MAPMAKING_GUIDE.md)），欢迎直接参考或喂给 AI 辅助二创。
@@ -13,14 +13,12 @@
 
 ## 下载地址（GitHub Releases）
 
-> 由于地图地形与高清贴图包超过 GitHub 单文件 `100 MB` 限制，完整可玩大包与 `v1.4.8` 补丁请前往 **[Releases (`v2.9.5`)](../../releases/latest)** 直接下载：
+> 由于地图地形与高清贴图包超过 GitHub 单文件 `100 MB` 限制，完整可玩大包请前往 **[Releases (`v2.9.5`)](../../releases/latest)** 直接下载：
 
 | 文件名 | 适配版本 | 语言版本 | 大小 | 说明 |
 |---|---|---|---|---|
-| `BE_Europe_Play_v2.9.5_CN.zip` | **v1.5.7** + 战帆（`v1.3.7`） | **简体中文游玩版**（`BE_Europe_Play`） | ~534 MB | 完整欧洲大地图 + 2,330 条中文地名 + 98 条剧情提示 + 中文 AI 指南 |
-| `BE_Europe_OpenSource_v2.9.5_Vanilla9Kingdoms.zip` | **v1.5.7** + 战帆（`v1.3.7`） | **纯英文开源版**（`BE_Europe_OpenSource`） | ~534 MB | 完整纯英文开源地图 + 英文 AI 指南 |
-| `BE_Europe_Play_v2.9.5_1.4.8_CN.zip` | **v1.4.8** + 战帆（`v1.2.8`） | **简体中文独立完整版**（`BE_Europe_Play`） | ~534 MB | `v1.4.8` 独立完整包，直接解压即玩（无需另下主包） |
-| `BE_Europe_OpenSource_v2.9.5_1.4.8_CompatPatch_EN.zip` | **v1.4.8** + 战帆（`v1.2.8`） | **英文版 `v1.4.8` 覆盖补丁** | ~9 KB | 先装英文主包，再覆盖解压即适配 `v1.4.8` |
+| `BE_Europe_Play_v2.9.5_CN.zip` | **v1.5.7** + 战帆 | **简体中文版**（`BE_Europe_Play`） | ~533 MB | 完整欧洲大地图 + 2,330 条中文地名 + 98 条剧情提示 + 中文 AI 指南 |
+| `BE_Europe_OpenSource_v2.9.5_Vanilla9Kingdoms.zip` | **v1.5.7** + 战帆 | **纯英文开源版**（`BE_Europe_OpenSource`） | ~533 MB | 完整纯英文开源地图 + 英文 AI 指南 |
 
 ---
 
@@ -57,13 +55,7 @@
 
 ## 安装指南
 
-### 骑砍 2 `v1.5.7` + 战帆 DLC（`v1.3.7`）
 1. 在 **[Releases](../../releases/latest)** 下载 `BE_Europe_Play_v2.9.5_CN.zip`（中文版）或 `BE_Europe_OpenSource_v2.9.5_Vanilla9Kingdoms.zip`（英文版）。
 2. 直接解压到游戏根目录的 `Modules/` 内，确保路径为 `Modules/<ModId>/SubModule.xml`。
 3. 在启动器中勾选本 Mod 并排在**全部官方模块之后**（`Native`、`SandBoxCore`、`Sandbox`、`CustomBattle`、`StoryMode`、`NavalDLC`）。
-4. **请开启新档游玩**（首次进图会编译地形着色器，之后即可秒进）。
-
-### 骑砍 2 `v1.4.8` + 战帆 DLC（`v1.2.8`）
-- **简体中文玩家**：直接从 **[Releases](../../releases/latest)** 下载独立完整包 **`BE_Europe_Play_v2.9.5_1.4.8_CN.zip`**，解压到 `Modules/` 目录、勾选并排在全部官方模块之后、开新档即可游玩（无需另下主包）。
-- **英文版玩家**：先解压英文主包 `BE_Europe_OpenSource_v2.9.5_Vanilla9Kingdoms.zip`，再将 `~9 KB` 补丁 `BE_Europe_OpenSource_v2.9.5_1.4.8_CompatPatch_EN.zip` 解压覆盖到 `Modules/`。
-- 如曾安装旧版，请清理着色器缓存 `C:\ProgramData\Mount and Blade II Bannerlord\Shaders\TerrainShaders\<ModId>\`。
+4. 如曾安装旧版，请删除旧着色器缓存 `C:\ProgramData\Mount and Blade II Bannerlord\Shaders\TerrainShaders\<ModId>\`，并**开启新档游玩**（首次进图会编译地形着色器，之后即可秒进）。
