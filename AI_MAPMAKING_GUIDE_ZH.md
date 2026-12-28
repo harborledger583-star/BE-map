@@ -87,6 +87,8 @@ YourMapMod/
     - `world_map_heightmap` 为 `row 0 = 北`，而 `terrain.bin` 块内、`river_mask`、`flowmap.dds` 均为 `row 0 = 南`；修改高程后必须同步更新 `terrain_ed.bin`、`scene.xscene` 全部 256 个 `<node>` 包围盒与所有据点/植被 Z 值。
 18. **不要在 Modding Kit 中对离线程序化生成的场景直接点「保存场景」**
     - 编辑器保存会改写手编的 `scene.xscene` 与 `terrain_ed.bin` 结构；建议全程用可复现的离线脚本修改并配合自动化校验脚本验证。
+19. **不要只在匪窝根实体挂 `bo_sphere_collider` 且留空 `<children />`，也不要给匪窝写偏移 `gate_posX/Y`**
+    - 原生 `Native/AssetPackages/bodies_shared.tpac` 中的 `bo_sphere_collider` 静态/动态球体自带 `bf_disabled` 与 `bf_dont_transfer_to_physics_engine` 标志，而 `SettlementVisual.SetSettlementLevelVisibility()` 仅对**子实体**调用 `SetPhysicsState(child, true, true)`（从不对根 `StrategicEntity` 调用），导致匪窝虽有 3D 模型却无法选中/进入。正确做法是在根实体使用原版零禁用穹顶 `bo_hideouts` 并加挂无 `<levels>` 的子实体 `_bo`（`bo_barrier_sphere` + `only_collide_with_raycast`），同时在 `settlements.xml` 省略匪窝 `gate_posX/Y` 使交互点与模型重合。
 
 ---
 

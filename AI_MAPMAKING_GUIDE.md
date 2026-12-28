@@ -84,6 +84,8 @@ YourMapMod/
     - `world_map_heightmap` is North-up (`row 0 = North`), while `terrain.bin`, `river_mask`, and `flowmap.dds` are South-up (`row 0 = South`). Always pass `(H, W, 1)` to `r16` TPAC texture exports, and sync `terrain_ed.bin`, all 256 `<node>` height bounds, settlements, and flora Z after any height change.
 18. **Never click "Save Scene" in the Modding Kit on procedurally generated scenes.**
     - Editor saves can corrupt offline-authored `scene.xscene` and `terrain_ed.bin` layouts; keep edits reproducible in offline Python scripts.
+19. **Never rely on root `bo_sphere_collider` with empty `<children />` for hideouts (or offset `gate_posX/Y` on hideouts).**
+    - In `Native/AssetPackages/bodies_shared.tpac`, `bo_sphere_collider` carries baked `bf_disabled` and `bf_dont_transfer_to_physics_engine` flags on its sphere shape, while `SettlementVisual.SetSettlementLevelVisibility()` only calls `SetPhysicsState(child, true, true)` on **child** entities (never the root `StrategicEntity`). Use root `bo_hideouts` (zero disabled flags) plus a child `_bo` (`bo_barrier_sphere`, `only_collide_with_raycast`, no `<levels>` tag), and omit `gate_posX/Y` on hideouts in `settlements.xml` so `GatePosition == Position`.
 
 ---
 

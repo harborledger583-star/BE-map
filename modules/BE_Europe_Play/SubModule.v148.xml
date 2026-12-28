@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- BE_Europe_Play v2.9.3 - Bannerlord v1.4.8 + War Sails (NavalDLC v1.2.8) Standalone/Patch -->
+<!-- BE_Europe_Play v2.9.4 - Bannerlord v1.4.8 + War Sails (NavalDLC v1.2.8) Standalone/Patch -->
 <Module>
   <Name value="BE Europe - Open-Source European Map (CN)" />
   <Id value="BE_Europe_Play" />
-  <Version value="v2.9.3" />
+  <Version value="v2.9.4" />
   <SingleplayerModule value="true" />
   <MultiplayerModule value="false" />
   <DependedModules>
