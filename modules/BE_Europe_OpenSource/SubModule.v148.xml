@@ -7,12 +7,10 @@
   <SingleplayerModule value="true" />
   <MultiplayerModule value="false" />
   <DependedModules>
-    <DependedModule Id="Bannerlord.Harmony" Optional="true" />
     <DependedModule Id="Native" DependentVersion="v1.4.8" Optional="false" />
     <DependedModule Id="SandBoxCore" DependentVersion="v1.4.8" Optional="false" />
     <DependedModule Id="CustomBattle" DependentVersion="v1.4.8" Optional="false" />
     <DependedModule Id="Sandbox" DependentVersion="v1.4.8" Optional="false" />
-    <DependedModule Id="StoryMode" DependentVersion="v1.4.8" Optional="true" />
     <DependedModule Id="NavalDLC" DependentVersion="v1.2.8" Optional="false" />
   </DependedModules>
   <DependedModuleMetadatas>
