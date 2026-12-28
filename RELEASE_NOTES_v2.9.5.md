@@ -1,0 +1,19 @@
+# BE Europe v2.9.5 — Full 1,165 Settlement Click/Entry Overhaul & Zero Sea-Over-Island Fix (v1.5.7 & v1.4.8 + War Sails)
+
+> **Open-Source Notice**: This map is freely open-source — you are welcome to play, modify, or create derivative mods from any part of it (please keep open-data credits in `ATTRIBUTION.md`).
+
+## Downloads
+- **English (`v1.5.7` + War Sails `v1.3.7`)**: `BE_Europe_OpenSource_v2.9.5_Vanilla9Kingdoms.zip` (`532.77 MB` · MD5 `8C8E0077174D34E03A1ED95A23F4FFBE`)
+- **Simplified Chinese (`v1.5.7` + War Sails `v1.3.7`)**: `BE_Europe_Play_v2.9.5_CN.zip` (`532.81 MB` · MD5 `7471371C49A8C2312FA98132C2B227CC`)
+- **Simplified Chinese Standalone (`v1.4.8` + War Sails `v1.2.8`)**: `BE_Europe_Play_v2.9.5_1.4.8_CN.zip` (`532.81 MB` · MD5 `163ECA65D9D6B7FF42CC3452DB847169`)
+- **English Drop-In Patch (`v1.4.8` + War Sails `v1.2.8`)**: `BE_Europe_OpenSource_v2.9.5_1.4.8_CompatPatch_EN.zip` (`8.18 KB` · MD5 `431F6E350A4522E440A85BA9818A613D`)
+
+## What's Fixed in v2.9.5
+- **All 1,165/1,165 Settlements Guaranteed Clickable & Enterable (Towns, Castles, Villages, Tutorial & Quest Hideouts)**:
+  - Fixed `130/130` towns whose `bo_town` colliders were offset `1.69u–3.44u` from the 3D city center (`81` major cities missed their own center by `3.2u–4.0u`), `53/137` castles missing `only_collide_with_raycast` & `bo_town`, and `84` castles + `461` villages relying on `bo_sphere_collider` (`bf_disabled` baked in `bodies_shared.tpac`).
+  - Every town (`3.40m` radius), castle (`2.40m` radius), and village (`1.80m` radius) now uses a cleanly centered, zero-disabled-flag `bo_barrier_sphere` (`only_collide_with_raycast`, preserving `<tag name="bo_town" />` on fortifications for siege-time disabling).
+  - All `296` hideouts (including the StoryMode Tutorial hideout `hideout_balk_11` and Radagos "Rescue Your Family" hideouts) + `1` Retreat retain double-layer `bo_hideouts` root + `_bo` (`bo_barrier_sphere`, `1.74m` radius) and vanilla `GatePosition == Position`.
+- **Zero Ship-Through-Island & Zero Coastal Hovering**:
+  - Full `4097²` pixel-level rasterization across every sea NavMesh face flipped `306` island-covering sea faces (including Guernsey between Barfleur & Bertheaume) + `1,074` tiny uninhabited reef faces (`<=15` faces, `0` settlements, e.g. Jersey) to impassable `Group 7` rock.
+  - Smoothly lowered `29,262` residual coastal dry pixels strictly inside remaining navigable sea triangles below `water_level = 0.980m` (`0` dry pixels left inside navigable sea) and clamped sea NavMesh vertex Z below waterline, keeping all `183` ports and `17` War Sails storyline coordinates 100% connected.
+- **Fresh-CRC DistanceCaches & Full Regression Audits**: Rebuilt `Default`, `Naval`, and `All` caches with matching CRCs and verified 0 critical issues across crash, red-team, and ZIP integrity audits.

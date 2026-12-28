@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- BE_Europe_OpenSource v2.9.4 — Standalone Open-Source European World Map for Bannerlord v1.5.7 + War Sails
+<!-- BE_Europe_OpenSource v2.9.5 — Standalone Open-Source European World Map for Bannerlord v1.5.7 + War Sails
      100% Native Support:
        - Sandbox (Campaign): All 7 v1.5.7 World Scenarios (including United Empire & Nord Invasion) + All 9 Start Types
        - StoryMode (CampaignStoryMode): Full Main Storyline (tutorial_training_field + village_ES3_2 + 9 vanilla kingdoms)
@@ -9,7 +9,7 @@
 <Module>
   <Name value="BE Europe - Open-Source European Map" />
   <Id value="BE_Europe_OpenSource" />
-  <Version value="v2.9.4" />
+  <Version value="v2.9.5" />
   <SingleplayerModule value="true" />
   <MultiplayerModule value="false" />
   <DependedModules>

@@ -1,35 +1,35 @@
-# BE Europe (`v2.9.4`) — Open-Source European World Map for Mount & Blade II: Bannerlord + War Sails
+# BE Europe (`v2.9.5`) — Open-Source European World Map for Mount & Blade II: Bannerlord + War Sails
 
 **[English](README.md) | [简体中文](README_ZH.md) | [AI Mapmaking & Pitfall Guide (EN)](AI_MAPMAKING_GUIDE.md) | [AI 作图避坑指南 (中文)](AI_MAPMAKING_GUIDE_ZH.md)**
 
-![BE Europe v2.9.4 Cover](docs/images/cover.png)
+![BE Europe v2.9.5 Cover](docs/images/cover.png)
 
 An **open-source `1856 × 1856` European campaign world map** for *Mount & Blade II: Bannerlord* (**`v1.5.7` + War Sails `NavalDLC`**, with a lightweight drop-in compatibility patch for **`v1.4.8` + War Sails `v1.2.8`**).
 
 > **Open-Source & Free Remix Notice**: This map is released openly — **you are free to use, modify, integrate, or create derivative mods from any part of it** (for non-commercial use; please retain the open-data credits in [ATTRIBUTION.md](ATTRIBUTION.md)).
-> We also included a dedicated **[AI Mapmaking & 19-Pitfalls Engineering Guide](AI_MAPMAKING_GUIDE.md)** ([中文版](AI_MAPMAKING_GUIDE_ZH.md)) for modders and AI coding assistants building or remixing Bannerlord world maps.
+> We also included a dedicated **[AI Mapmaking & 20-Pitfalls Engineering Guide](AI_MAPMAKING_GUIDE.md)** ([中文版](AI_MAPMAKING_GUIDE_ZH.md)) for modders and AI coding assistants building or remixing Bannerlord world maps.
 
 ---
 
 ## Download (GitHub Releases)
 
-> Because compiled Bannerlord terrain/texture binaries exceed GitHub's 100 MB per-file Git limit, the complete playable map packages are hosted under **[Releases (`v2.9.4`)](../../releases/latest)**!
+> Because compiled Bannerlord terrain/texture binaries exceed GitHub's 100 MB per-file Git limit, the complete playable map packages are hosted under **[Releases (`v2.9.5`)](../../releases/latest)**!
 
 | Package | Target Game Version | Edition | Size | Description |
 |---|---|---|---|---|
-| `BE_Europe_OpenSource_v2.9.4_Vanilla9Kingdoms.zip` | **v1.5.7** + War Sails (`v1.3.7`) | **English** (`BE_Europe_OpenSource`) | ~534 MB | Complete playable European world map + EN AI Mapmaking Guide |
-| `BE_Europe_Play_v2.9.4_CN.zip` | **v1.5.7** + War Sails (`v1.3.7`) | **Simplified Chinese** (`BE_Europe_Play`) | ~534 MB | Complete map + 2,330 CN settlement names + 98 storyline prompts + CN AI Guide |
-| `BE_Europe_Play_v2.9.4_1.4.8_CN.zip` | **v1.4.8** + War Sails (`v1.2.8`) | **Simplified Chinese Standalone** (`BE_Europe_Play`) | ~534 MB | Standalone complete package for `v1.4.8` (no base archive required) |
-| `BE_Europe_OpenSource_v2.9.4_1.4.8_CompatPatch_EN.zip` | **v1.4.8** + War Sails (`v1.2.8`) | **English Drop-In Patch** | ~9 KB | Extract over `BE_Europe_OpenSource` for `v1.4.8` compatibility |
+| `BE_Europe_OpenSource_v2.9.5_Vanilla9Kingdoms.zip` | **v1.5.7** + War Sails (`v1.3.7`) | **English** (`BE_Europe_OpenSource`) | ~534 MB | Complete playable European world map + EN AI Mapmaking Guide |
+| `BE_Europe_Play_v2.9.5_CN.zip` | **v1.5.7** + War Sails (`v1.3.7`) | **Simplified Chinese** (`BE_Europe_Play`) | ~534 MB | Complete map + 2,330 CN settlement names + 98 storyline prompts + CN AI Guide |
+| `BE_Europe_Play_v2.9.5_1.4.8_CN.zip` | **v1.4.8** + War Sails (`v1.2.8`) | **Simplified Chinese Standalone** (`BE_Europe_Play`) | ~534 MB | Standalone complete package for `v1.4.8` (no base archive required) |
+| `BE_Europe_OpenSource_v2.9.5_1.4.8_CompatPatch_EN.zip` | **v1.4.8** + War Sails (`v1.2.8`) | **English Drop-In Patch** | ~9 KB | Extract over `BE_Europe_OpenSource` for `v1.4.8` compatibility |
 
 ---
 
-## What's New in `v2.9.4`
-- **True Engine-Verified Root Fix for All 296 Hideouts & The Retreat**: Binary inspection of `Native/AssetPackages/bodies_shared.tpac` + `SettlementVisual.SetSettlementLevelVisibility()` proved that `bo_sphere_collider` carries baked `bf_disabled` / `bf_dont_transfer_to_physics_engine` flags and only **child** entities receive `SetPhysicsState(child, true, true)`. Upgraded all `296` hideouts + `retirement_retreat` to **root `bo_hideouts`** (vanilla 60-face 2.2m dome, zero disabled flags, canonical Editor XML order, terrain-snapped Z) **+ child `_bo` (`bo_barrier_sphere`, 1.48m radius, explicitly physics-enabled on every visibility update)**, removed offset `gate_posX/Y` on all `296` hideouts in `settlements.xml` (`GatePosition == Position`), and rebuilt all 3 fresh-CRC `DistanceCaches`.
-- **Global Sea-Island & Coastal Headland Anti-Floating Ship Carve**: Subdivided sea polygons overlapping raised islets & rocky coasts (Channel Islands between Barfleur & Bertheaume, Aegean islands, etc.), flipped `2,322` raised island faces to impassable `Group 7` rock, and snapped `1,219` dry coastal sea vertices to the wet waterline.
-- **River Slimming & Dardanelles Smoothing**: Cleanly removed `92` non-navigable `Group 22` streams & `22` zero-port short coastal stubs across heightmap, river mask, navmesh, and `53` redundant bridges (`268` active double-deck bridges; all `183` ports & major European rivers 100% intact), and smoothed the Dardanelles coastline near Atikhisar Castle.
+## What's New in `v2.9.5`
+- **Full 1,165/1,165 Settlement Click & Entry Overhaul (Towns + Castles + Villages + Hideouts)**: Replaced all legacy off-center/disabled `bo_sphere_collider` depth-1 colliders (`130` towns where `81` major cities had spheres shifted `3.2-4.0u` off the city model, `53` castles missing `only_collide_with_raycast` & `bo_town`, `84` castles & `461` villages on `bo_sphere_collider`, plus `296` hideouts + `1` Retreat) with centered, zero-disabled-flag `bo_barrier_sphere` (`only_collide_with_raycast`, preserving `bo_town` siege behavior on fortifications and double-layer `bo_hideouts` + `_bo` on all 296 hideouts including the StoryMode tutorial & Radagos hideouts).
+- **Zero Ship-Through-Island & Zero Coastal Hovering**: Full `4097²` pixel-level rasterization across every sea NavMesh triangle flipped `306` island-covering sea faces (including Guernsey between Barfleur & Bertheaume) + `1,074` tiny uninhabited reef faces (`<=15` faces, `0` settlements, e.g. Jersey) to impassable `Group 7` rock, smoothly carved `29,262` residual shoreline dry pixels strictly inside remaining navigable sea faces below `water_level (0.98m)` (`0` dry sea pixels remaining), and clamped sea NavMesh vertex Z below waterline — all `183` ports & `17` War Sails sea coordinates 100% connected.
+- **Includes All v2.9.3–v2.9.4 Improvements**: Slimmed river network (`268` active double-deck bridges), smoothed Dardanelles coastline near Atikhisar Castle, vanilla hideout `GatePosition == Position`, and fresh-CRC `DistanceCaches` (`Default` / `Naval` / `All`).
 
-## Key Features (`v2.9.4`)
+## Key Features (`v2.9.5`)
 
 - **8K Satellite Far-Zoom × 13-Layer Full-2K PBR Close-Up**: Native distance-based terrain vista fade (`55..185u`) seamlessly transitions from an `8192×8192 BC7` Sentinel-2 European satellite continent down to 13 layers of crisp `2048² DXT1/BC5` CC0 photogrammetry PBR ground textures (safely capped at `1,792 / 2,048` D3D11 weight slices).
 - **1,165 European Settlements × Vanilla 9 Kingdoms**: Covers Europe, Britain, Scandinavia, North Africa, Anatolia, and the Levant with `130` towns, `137` castles, `601` villages, `296` hideouts, and `1` Retreat — mapped cleanly onto all 9 vanilla kingdoms and 82 noble clans with zero enclaves.
@@ -60,14 +60,14 @@ An **open-source `1856 × 1856` European campaign world map** for *Mount & Blade
 ## Installation
 
 ### Bannerlord `v1.5.7` + War Sails (`v1.3.7`)
-1. Download either `BE_Europe_OpenSource_v2.9.4_Vanilla9Kingdoms.zip` (EN) or `BE_Europe_Play_v2.9.4_CN.zip` (CN) from **[Releases](../../releases/latest)**.
+1. Download either `BE_Europe_OpenSource_v2.9.5_Vanilla9Kingdoms.zip` (EN) or `BE_Europe_Play_v2.9.5_CN.zip` (CN) from **[Releases](../../releases/latest)**.
 2. Extract directly into `Mount & Blade II Bannerlord/Modules/` so that `Modules/<ModId>/SubModule.xml` exists.
 3. In the launcher, enable the mod **below all official modules** (`Native`, `SandBoxCore`, `Sandbox`, `CustomBattle`, `StoryMode`, `NavalDLC`).
 4. Start a **new campaign** (first load compiles terrain shaders; subsequent loads are instant).
 
 ### Bannerlord `v1.4.8` + War Sails (`v1.2.8`)
-- **Simplified Chinese Players**: Download the standalone **`BE_Europe_Play_v2.9.4_1.4.8_CN.zip`** from **[Releases](../../releases/latest)**, extract directly into `Modules/`, enable below all official modules, and start a new campaign (no base archive needed).
-- **English Players**: Extract `BE_Europe_OpenSource_v2.9.4_Vanilla9Kingdoms.zip` into `Modules/`, then extract the `~9 KB` `BE_Europe_OpenSource_v2.9.4_1.4.8_CompatPatch_EN.zip` over it and choose **Overwrite**.
+- **Simplified Chinese Players**: Download the standalone **`BE_Europe_Play_v2.9.5_1.4.8_CN.zip`** from **[Releases](../../releases/latest)**, extract directly into `Modules/`, enable below all official modules, and start a new campaign (no base archive needed).
+- **English Players**: Extract `BE_Europe_OpenSource_v2.9.5_Vanilla9Kingdoms.zip` into `Modules/`, then extract the `~9 KB` `BE_Europe_OpenSource_v2.9.5_1.4.8_CompatPatch_EN.zip` over it and choose **Overwrite**.
 - All map binaries (`terrain.bin`, `navmesh.bin`, `flora.bin`, `scene.xscene`, and all 3 `DistanceCaches`) are verified byte-format-identical between `v1.4.8` and `v1.5.7`; the `v1.4.8` build aligns `SubModule.xml` to `v1.4.8` / `NavalDLC v1.2.8` and ships a reflection-hardened cross-version `BE.Europe.NavalStorylinePatch.dll`.
 - Clear any old shader cache under `C:\ProgramData\Mount and Blade II Bannerlord\Shaders\TerrainShaders\<ModId>\` before starting a new campaign.
 
@@ -75,7 +75,7 @@ An **open-source `1856 × 1856` European campaign world map** for *Mount & Blade
 
 ## Repository Contents
 
-- `AI_MAPMAKING_GUIDE.md` / `AI_MAPMAKING_GUIDE_ZH.md` — Complete Bannerlord world mapmaking & 19-pitfall guide for human & AI developers.
+- `AI_MAPMAKING_GUIDE.md` / `AI_MAPMAKING_GUIDE_ZH.md` — Complete Bannerlord world mapmaking & 20-pitfall guide for human & AI developers.
 - `src/NavalStorylinePatch/` — MIT-licensed cross-version (`v1.4.8` / `v1.5.7`) C# source for remapping War Sails storyline sea coordinates onto European waters.
 - `modules/` — Complete `SubModule.xml` (`v1.5.7` & `v1.4.8`), `settlements.xml` (1,165 settlements), `XSLT/` vanilla rebinding transforms, and Simplified Chinese localization XMLs (`2,330` names + `98` storyline prompt overrides).
 - `ATTRIBUTION.md`, `LICENSE_CODE_MIT.txt`, `LICENSE_ASSETS_CC_BY_SA_4.0.md` — Open-source licenses and dataset attributions.

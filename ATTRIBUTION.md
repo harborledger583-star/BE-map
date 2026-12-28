@@ -1,4 +1,4 @@
-# Open Data & Asset Attribution (`BE_Europe` v2.9.4)
+# Open Data & Asset Attribution (`BE_Europe` v2.9.5)
 
 `BE_Europe` is an open-source European campaign world map for *Mount & Blade II: Bannerlord* (`v1.5.7` & `v1.4.8` + War Sails `NavalDLC`). Below are the public geographic datasets, open-license materials, and open-source tools used to build this map.
 

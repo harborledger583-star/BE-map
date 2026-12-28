@@ -89,6 +89,8 @@ YourMapMod/
     - 编辑器保存会改写手编的 `scene.xscene` 与 `terrain_ed.bin` 结构；建议全程用可复现的离线脚本修改并配合自动化校验脚本验证。
 19. **不要只在匪窝根实体挂 `bo_sphere_collider` 且留空 `<children />`，也不要给匪窝写偏移 `gate_posX/Y`**
     - 原生 `Native/AssetPackages/bodies_shared.tpac` 中的 `bo_sphere_collider` 静态/动态球体自带 `bf_disabled` 与 `bf_dont_transfer_to_physics_engine` 标志，而 `SettlementVisual.SetSettlementLevelVisibility()` 仅对**子实体**调用 `SetPhysicsState(child, true, true)`（从不对根 `StrategicEntity` 调用），导致匪窝虽有 3D 模型却无法选中/进入。正确做法是在根实体使用原版零禁用穹顶 `bo_hideouts` 并加挂无 `<levels>` 的子实体 `_bo`（`bo_barrier_sphere` + `only_collide_with_raycast`），同时在 `settlements.xml` 省略匪窝 `gate_posX/Y` 使交互点与模型重合。
+20. **全图所有城镇/城堡/村庄都应排查碰撞球偏移与漏配 `only_collide_with_raycast`，且防穿海岛必须做全分辨率逐像素检查**
+    - 许多城镇预设自带的 `bo_town`（`bo_sphere_collider`）会相对 3D 城池模型偏移 `3–4u` 导致点城心漏检，部分城堡甚至缺少 `only_collide_with_raycast` 与 `bo_town` 标签；建议为全图所有城镇、城堡、村庄与匪窝统一替换为对准 3D 模型中心的零禁用 `bo_barrier_sphere`（城镇/城堡保留 `bo_town` 标签以兼容攻城隐藏）。排查海岛防穿模时绝不能只看海面三角形的三个顶点高程（大三角的三个顶点都在水下但中间可能罩住整座海岛），必须在全分辨率高度图上逐像素栅格化检查每个可航行海面三角，把罩住海岛的安全面翻为不可通行 `Group 7` 岩礁，并将剩余航道内切岸的极窄干地像素压低到海平面以下。
 
 ---
 
